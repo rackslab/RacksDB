@@ -226,14 +226,14 @@ onMounted(() => {
     <div class="flex justify-between min-w-[60vw]">
       <div
         @click="invertRacksSort()"
-        class="flex pt-5 cursor-pointer hover:text-purple-700 hover:duration-100 duration-150"
+        class="flex pt-5 cursor-pointer hover:text-purple-700 dark:hover:text-purple-400 hover:duration-100 duration-150"
       >
         <BarsArrowDownIcon v-if="alphabeticalOrder" class="h-7 w-7" />
         <BarsArrowUpIcon v-else class="h-7 w-7" />
         <p class="pl-2">Sort racks</p>
       </div>
       <div
-        class="flex pt-5 cursor-pointer hover:text-purple-700 hover:duration-100 duration-150"
+        class="flex pt-5 cursor-pointer hover:text-purple-700 dark:hover:text-purple-400 hover:duration-100 duration-150"
         @click="toggleSlider()"
       >
         <p class="pr-2">Filters</p>
@@ -287,13 +287,17 @@ onMounted(() => {
 
       <tbody>
         <template v-for="(displayState, rack) in displayRacks" :key="rack">
-          <tr class="border-b border-t bg-gray-50 h-14 text-lg">
+          <tr
+            class="border-b border-t bg-gray-50 dark:border-gray-600 dark:bg-gray-700 h-14 text-lg"
+          >
             <th colspan="4">
               <div @click="displayRackEquipment(rack)" class="flex ml-2">
                 <div v-if="displayRacks[rack]">
-                  <ChevronDownIcon class="h-7 w-7 text-purple-700" />
+                  <ChevronDownIcon class="h-7 w-7 text-purple-700 dark:text-purple-400" />
                 </div>
-                <div v-else><ChevronUpIcon class="h-7 w-7 text-purple-700" /></div>
+                <div v-else>
+                  <ChevronUpIcon class="h-7 w-7 text-purple-700 dark:text-purple-400" />
+                </div>
                 <p class="ml-2">
                   {{ rack }}
                   <span class="text-sm font-light"
@@ -307,7 +311,7 @@ onMounted(() => {
             <tr
               v-for="equipment in racksFilteredEquipment[rack]"
               :key="equipment.name"
-              class="border-b border-t dark:bg-gray-800 h-14 align-middle"
+              class="border-b border-t dark:border-gray-700 dark:bg-gray-800 h-14 align-middle"
             >
               <td>{{ equipment.name }}</td>
               <td class="capitalize flex justify-center align-middle">
@@ -319,7 +323,7 @@ onMounted(() => {
               </td>
               <td class="px-6 py-4">
                 <span
-                  class="font-bold hover:text-purple-700 capitalize cursor-pointer"
+                  class="font-bold hover:text-purple-700 dark:hover:text-purple-400 capitalize cursor-pointer"
                   @click="toggleModal(equipment.type)"
                   >{{ equipment.type.id }}</span
                 >

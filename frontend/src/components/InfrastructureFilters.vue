@@ -121,7 +121,9 @@ const filteredEquipmentTypes = computed(() =>
                     </button>
                   </div>
                 </TransitionChild>
-                <div class="flex h-full flex-col overflow-y-scroll bg-white py-6 shadow-xl">
+                <div
+                  class="flex h-full flex-col overflow-y-scroll bg-white py-6 shadow-xl dark:bg-gray-800"
+                >
                   <div class="relative flex-1 px-4 sm:px-6">
                     <!-- Racks -->
                     <Combobox as="div" v-model="selectedRacks" multiple class="px-4 py-6">
@@ -132,10 +134,10 @@ const filteredEquipmentTypes = computed(() =>
                       >
 
                       <div
-                        class="pt-3 relative w-full cursor-default rounded-lg bg-white text-left shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm"
+                        class="pt-3 relative w-full cursor-default rounded-lg bg-white text-left shadow-md dark:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm"
                       >
                         <ComboboxInput
-                          class="w-96 capitalize focus:border-purple-700 focus:outline-none border-2 border-solid rounded-md bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-purple-600 sm:text-sm sm:leading-6"
+                          class="w-96 capitalize focus:border-purple-700 focus:outline-none border-2 border-solid rounded-md bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:ring-gray-600 focus:ring-2 focus:ring-inset focus:ring-purple-600 sm:text-sm sm:leading-6"
                           :placeholder="selectedRacks.join(', ')"
                           @change="queryRacks = $event.target.value"
                         />
@@ -152,7 +154,7 @@ const filteredEquipmentTypes = computed(() =>
                         leave-to-class="transform scale-95 opacity-0"
                       >
                         <ComboboxOptions
-                          class="w-96 mt-1 max-h-60 overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+                          class="w-96 mt-1 max-h-60 overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 dark:bg-gray-800 focus:outline-none sm:text-sm"
                         >
                           <ComboboxOption
                             v-for="rack in filteredRacks"
@@ -163,7 +165,9 @@ const filteredEquipmentTypes = computed(() =>
                             <li
                               :class="[
                                 'relative cursor-default select-none py-2 pl-3 pr-9',
-                                active ? 'bg-purple-600 text-white' : 'text-gray-900'
+                                active
+                                  ? 'bg-purple-600 text-white'
+                                  : 'text-gray-900 dark:text-gray-200'
                               ]"
                             >
                               <span
@@ -176,7 +180,7 @@ const filteredEquipmentTypes = computed(() =>
                                 v-if="selected"
                                 :class="[
                                   'absolute inset-y-0 right-0 flex items-center pr-4',
-                                  active ? 'text-white' : 'text-purple-600'
+                                  active ? 'text-white' : 'text-purple-600 dark:text-purple-400'
                                 ]"
                               >
                                 <CheckIcon class="h-5 w-5" aria-hidden="true" />
@@ -203,7 +207,7 @@ const filteredEquipmentTypes = computed(() =>
                           type="checkbox"
                           :value="equipmentCategory"
                           v-model="selectedCategories"
-                          class="h-4 w-4 rounded border-gray-300 text-purple-700 focus:ring-purple-700"
+                          class="h-4 w-4 rounded border-gray-300 text-purple-700 focus:ring-purple-700 dark:border-gray-600 dark:bg-gray-700"
                         />
                         <label :for="`category-${equipmentCategory}`" class="pl-2 capitalize">{{
                           equipmentCategory
@@ -219,10 +223,10 @@ const filteredEquipmentTypes = computed(() =>
                       >
 
                       <div
-                        class="pt-3 relative w-full cursor-default rounded-lg bg-white text-left shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm"
+                        class="pt-3 relative w-full cursor-default rounded-lg bg-white text-left shadow-md dark:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm"
                       >
                         <ComboboxInput
-                          class="w-96 capitalize focus:border-purple-700 focus:outline-none border-2 border-solid rounded-md bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-purple-600 sm:text-sm sm:leading-6"
+                          class="w-96 capitalize focus:border-purple-700 focus:outline-none border-2 border-solid rounded-md bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:ring-gray-600 focus:ring-2 focus:ring-inset focus:ring-purple-600 sm:text-sm sm:leading-6"
                           :placeholder="selectedEquipmentTypes.join(', ')"
                           @change="queryEquipmentTypes = $event.target.value"
                         />
@@ -239,7 +243,7 @@ const filteredEquipmentTypes = computed(() =>
                         leave-to-class="transform scale-95 opacity-0"
                       >
                         <ComboboxOptions
-                          class="w-96 mt-1 max-h-60 overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+                          class="w-96 mt-1 max-h-60 overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 dark:bg-gray-800 focus:outline-none sm:text-sm"
                         >
                           <ComboboxOption
                             v-for="equipment in filteredEquipmentTypes"
@@ -250,7 +254,9 @@ const filteredEquipmentTypes = computed(() =>
                             <li
                               :class="[
                                 'relative cursor-default select-none py-2 pl-3 pr-9',
-                                active ? 'bg-purple-600 text-white' : 'text-gray-900'
+                                active
+                                  ? 'bg-purple-600 text-white'
+                                  : 'text-gray-900 dark:text-gray-200'
                               ]"
                             >
                               <span
@@ -263,7 +269,7 @@ const filteredEquipmentTypes = computed(() =>
                                 v-if="selected"
                                 :class="[
                                   'absolute inset-y-0 right-0 flex items-center pr-4',
-                                  active ? 'text-white' : 'text-purple-600'
+                                  active ? 'text-white' : 'text-purple-600 dark:text-purple-400'
                                 ]"
                               >
                                 <CheckIcon class="h-5 w-5" aria-hidden="true" />
@@ -286,7 +292,7 @@ const filteredEquipmentTypes = computed(() =>
                           type="checkbox"
                           :value="tag"
                           v-model="selectedTags"
-                          class="h-4 w-4 rounded border-gray-300 text-purple-700 focus:ring-purple-700"
+                          class="h-4 w-4 rounded border-gray-300 text-purple-700 focus:ring-purple-700 dark:border-gray-600 dark:bg-gray-700"
                         />
                         <label :for="tag" class="pl-2 capitalize">{{ tag }}</label>
                       </div>
@@ -300,7 +306,7 @@ const filteredEquipmentTypes = computed(() =>
                       <input
                         type="text"
                         v-model="inputEquipmentName"
-                        class="w-96 rounded-md focus:border-purple-700 focus:outline-none border-2 border-solid bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 sm:text-sm sm:leading-6"
+                        class="w-96 rounded-md focus:border-purple-700 focus:outline-none border-2 border-solid bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:ring-gray-600 sm:text-sm sm:leading-6"
                         placeholder="Filter by equipment name"
                         required
                       />

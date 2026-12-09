@@ -19,7 +19,7 @@ const props = defineProps({
       v-for="(infrastructure, index) in props.infrastructures"
       :key="infrastructure"
       :to="{ name: 'infrastructuredetails', params: { name: infrastructure } }"
-      class="font-bold hover:text-purple-700 capitalize"
+      class="font-bold hover:text-purple-700 dark:hover:text-purple-400 capitalize"
     >
       {{ infrastructure }}
       <span v-if="index < props.infrastructures.length - 1">, </span>

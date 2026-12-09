@@ -12,7 +12,9 @@ import BreadCrumbs from '@/components/BreadCrumbs.vue'
 <template>
   <BreadCrumbs />
   <section>
-    <div class="flex justify-center items-center w-full h-full text-purple-700">
+    <div
+      class="flex justify-center items-center w-full h-full text-purple-700 dark:text-purple-400"
+    >
       <h1 class="text-5xl flex justify-center py-20 z-10 font-bold">Overview</h1>
     </div>
   </section>

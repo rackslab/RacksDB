@@ -47,7 +47,9 @@ defineProps({
     >
       <!-- Node -->
       <div v-if="'cpu' in modalContent">
-        <p class="font-semibold flex justify-center text-purple-700 text-xl capitalize py-5">
+        <p
+          class="font-semibold flex justify-center text-purple-700 dark:text-purple-400 text-xl capitalize py-5"
+        >
           {{ modalContent.id }}
         </p>
 
@@ -67,7 +69,7 @@ defineProps({
               ><a
                 :href="modalContent.specs"
                 target="_blank"
-                class="font-bold hover:text-purple-700"
+                class="font-bold hover:text-purple-700 dark:hover:text-purple-400"
                 >{{ strTruncateLimit(modalContent.specs, 50) }}</a
               ></span
             >
@@ -88,7 +90,7 @@ defineProps({
               ><a
                 :href="modalContent.cpu.specs"
                 target="_blank"
-                class="font-bold hover:text-purple-700"
+                class="font-bold hover:text-purple-700 dark:hover:text-purple-400"
                 >{{ strTruncateLimit(modalContent.specs, 50) }}</a
               ></span
             >
@@ -140,7 +142,9 @@ defineProps({
 
       <!-- Storage -->
       <div v-else-if="'disks' in modalContent">
-        <p class="font-semibold flex justify-center text-purple-700 text-xl capitalize py-5">
+        <p
+          class="font-semibold flex justify-center text-purple-700 dark:text-purple-400 text-xl capitalize py-5"
+        >
           {{ modalContent.id }}
         </p>
 
@@ -174,7 +178,9 @@ defineProps({
 
       <!-- Network -->
       <div v-else-if="'netifs' in modalContent">
-        <p class="font-semibold flex justify-center text-purple-700 text-xl capitalize py-5">
+        <p
+          class="font-semibold flex justify-center text-purple-700 dark:text-purple-400 text-xl capitalize py-5"
+        >
           {{ modalContent.id }}
         </p>
 
@@ -203,7 +209,9 @@ defineProps({
 
       <!-- Misc -->
       <div v-else>
-        <p class="font-semibold flex justify-center text-purple-700 text-xl capitalize py-5">
+        <p
+          class="font-semibold flex justify-center text-purple-700 dark:text-purple-400 text-xl capitalize py-5"
+        >
           {{ modalContent.id }}
         </p>
 

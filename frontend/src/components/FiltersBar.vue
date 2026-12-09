@@ -77,14 +77,17 @@ function isStringArray(input: string | string[]): input is string[] {
 </script>
 
 <template>
-  <div class="bg-gray-100 flex justify-center w-[60vw] mt-3 mx-auto h-auto">
+  <div class="bg-gray-100 dark:bg-gray-800 flex justify-center w-[60vw] mt-3 mx-auto h-auto">
     <div class="min-w-[60vw] px-4 py-3 sm:flex sm:items-center sm:px-6 lg:px-8">
-      <h3 class="text-sm font-medium text-gray-500">
+      <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">
         Filters
         <span class="sr-only">, active</span>
       </h3>
 
-      <div aria-hidden="true" class="hidden h-5 w-px bg-gray-300 sm:ml-4 sm:block" />
+      <div
+        aria-hidden="true"
+        class="hidden h-5 w-px bg-gray-300 dark:bg-gray-600 sm:ml-4 sm:block"
+      />
 
       <div class="mt-2 sm:ml-4 sm:mt-0">
         <div class="-m-1 flex flex-wrap items-center">
@@ -101,7 +104,7 @@ function isStringArray(input: string | string[]): input is string[] {
               <span
                 v-if="activeFilter.length"
                 :class="[
-                  'm-1 inline-flex items-center rounded-full border border-gray-200 py-1.5 pl-3 pr-2 text-sm font-medium text-white',
+                  'm-1 inline-flex items-center rounded-full border border-gray-200 dark:border-gray-600 py-1.5 pl-3 pr-2 text-sm font-medium text-white',
                   activeFiltersCategory.badgeClass
                 ]"
               >

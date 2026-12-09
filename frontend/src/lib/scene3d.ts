@@ -220,7 +220,9 @@ export class InfrastructureViewer {
     canvas.classList.add('block', 'h-full', 'w-full')
     container.appendChild(canvas)
 
-    this.scene.background = new Color(0xf3f4f6)
+    // Match the container background: gray-100, or gray-800 in dark mode.
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    this.scene.background = new Color(dark ? 0x1f2937 : 0xf3f4f6)
     this.scene.add(new AmbientLight(0xffffff, 0.8))
     this.scene.add(new HemisphereLight(0xf5f7ff, 0x8a9099, 0.5))
     const key = new DirectionalLight(0xffffff, 0.8)

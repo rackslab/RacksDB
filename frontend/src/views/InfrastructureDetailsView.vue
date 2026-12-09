@@ -76,7 +76,7 @@ const props = defineProps({
       :class="
         viewMode === mode
           ? 'bg-purple-700 text-white'
-          : 'bg-white text-purple-700 hover:bg-purple-50 dark:bg-gray-800 dark:text-purple-300'
+          : 'bg-white text-purple-700 hover:bg-purple-50 dark:bg-gray-800 dark:text-purple-300 dark:hover:bg-purple-900/40'
       "
       :aria-pressed="viewMode === mode"
       @click="viewMode = mode"
@@ -93,7 +93,7 @@ const props = defineProps({
       v-if="blobURL"
       @click="toggleImageModal()"
       :src="blobURL"
-      class="h-96 max-w-500 mx-auto p-10 border-2 border-gray-100 border-opacity-10 transition-transform transform duration-300 hover:scale-105 hover:border-purple-50 cursor-pointer shadow-2xl"
+      class="h-96 max-w-500 mx-auto p-10 bg-white border-2 border-gray-100 border-opacity-10 transition-transform transform duration-300 hover:scale-105 hover:border-purple-50 cursor-pointer shadow-2xl"
       :alt="`Small image of the infrastructure ${props.name}`"
     />
   </div>
@@ -109,7 +109,7 @@ const props = defineProps({
       <img
         v-if="blobURL"
         :src="blobURL"
-        class="h-full max-w-full border border-gray-300"
+        class="h-full max-w-full border border-gray-300 bg-white"
         :alt="`Big image of the infrastructure ${props.name}`"
       />
 

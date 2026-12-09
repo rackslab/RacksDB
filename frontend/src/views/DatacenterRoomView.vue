@@ -134,7 +134,7 @@ const props = defineProps({
     <input
       type="text"
       v-model="input"
-      class="w-96 rounded-md focus:border-purple-700 focus:outline-none border-2 border-solid bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 sm:text-sm sm:leading-6"
+      class="w-96 rounded-md focus:border-purple-700 focus:outline-none border-2 border-solid bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:ring-gray-600 sm:text-sm sm:leading-6"
       placeholder="Filter rack by name"
       required
     />
@@ -145,7 +145,7 @@ const props = defineProps({
       v-if="blobURL"
       @click="toggleImageModal()"
       :src="blobURL"
-      class="h-96 max-w-500 mx-auto p-10 border-2 border-gray-100 border-opacity-10 transition-transform transform duration-300 hover:scale-105 hover:border-purple-50 cursor-pointer shadow-2xl"
+      class="h-96 max-w-500 mx-auto p-10 bg-white border-2 border-gray-100 border-opacity-10 transition-transform transform duration-300 hover:scale-105 hover:border-purple-50 cursor-pointer shadow-2xl"
       :alt="`Small image of the room ${datacenterRoom} in ${datacenterName} datacenter`"
     />
   </div>
@@ -161,7 +161,7 @@ const props = defineProps({
       <img
         v-if="blobURL"
         :src="blobURL"
-        class="h-auto max-w-full max-h-full"
+        class="h-auto max-w-full max-h-full bg-white"
         :alt="`Big image of the room ${datacenterRoom} in ${datacenterName} datacenter`"
       />
 
@@ -223,7 +223,7 @@ const props = defineProps({
           <tr
             v-for="rack in filteredRacks"
             :key="rack.name"
-            class="h-24 my-4 border-gray-200 border-b-2"
+            class="h-24 my-4 border-gray-200 border-b-2 dark:border-gray-700"
           >
             <td>{{ rack.name }}</td>
             <td>{{ (rack.fillrate * 100).toFixed(0) }}%</td>
@@ -234,7 +234,7 @@ const props = defineProps({
         </tbody>
       </template>
       <template v-else>
-        <tbody class="h-24 my-4 border-gray-200 border-b-2">
+        <tbody class="h-24 my-4 border-gray-200 border-b-2 dark:border-gray-700">
           <tr>
             <td colspan="3">No data available</td>
           </tr>

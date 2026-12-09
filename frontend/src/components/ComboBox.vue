@@ -85,7 +85,7 @@ onMounted(() => {
           </ComboboxLabel>
           <ComboboxInput
             ref="inputComponent"
-            class="w-96 focus:border-purple-700 focus:outline-none border-2 border-solid rounded-md bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-purple-600 sm:text-sm sm:leading-6"
+            class="w-96 focus:border-purple-700 focus:outline-none border-2 border-solid rounded-md bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:ring-gray-600 focus:ring-2 focus:ring-inset focus:ring-purple-600 sm:text-sm sm:leading-6"
             :placeholder="`Type to filter the list of ${itemType}s`"
             @change="input = $event.target.value"
           />
@@ -94,7 +94,7 @@ onMounted(() => {
         <ComboboxOptions
           static
           v-if="filteredItems.length > 0"
-          class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+          class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 dark:bg-gray-800 focus:outline-none sm:text-sm"
         >
           <ComboboxOption
             v-for="item in filteredItems"
@@ -105,7 +105,7 @@ onMounted(() => {
             <li
               :class="[
                 'relative cursor-default select-none py-2 pl-3 pr-9',
-                active ? 'bg-purple-600 text-white' : 'text-gray-900'
+                active ? 'bg-purple-600 text-white' : 'text-gray-900 dark:text-gray-200'
               ]"
               @click="goToItem(item.name)"
             >
@@ -117,7 +117,7 @@ onMounted(() => {
                 v-if="selected"
                 :class="[
                   'absolute inset-y-0 right-0 flex items-center pr-4',
-                  active ? 'text-white' : 'text-indigo-600'
+                  active ? 'text-white' : 'text-indigo-600 dark:text-indigo-400'
                 ]"
               >
                 <CheckIcon class="h-5 w-5" aria-hidden="true" />
