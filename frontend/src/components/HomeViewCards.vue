@@ -38,7 +38,7 @@ onMounted(() => {
       <div class="flex justify-center">
         <router-link to="datacenters">
           <h2
-            class="text-2xl font-semibold flex justify-center text-purple-700 hover:text-purple-500 capitalize"
+            class="text-2xl font-semibold flex justify-center text-purple-700 hover:text-purple-500 dark:text-purple-400 dark:hover:text-purple-300 capitalize"
           >
             {{ datacenters.length }} datacenter
             <span v-if="datacenters.length > 1" class="lowercase">s</span>
@@ -50,7 +50,7 @@ onMounted(() => {
         <div class="my-7" v-for="datacenter in datacenters" :key="datacenter.name">
           <router-link :to="{ name: 'datacenterdetails', params: { name: datacenter.name } }">
             <span
-              class="text-base font-normal leading-tight dark:text-gray-400 capitalize text-purple-700 hover:font-medium"
+              class="text-base font-normal leading-tight capitalize text-purple-700 dark:text-purple-400 hover:font-medium"
               >{{ datacenter.name }}</span
             >
           </router-link>
@@ -78,7 +78,7 @@ onMounted(() => {
       <div class="flex justify-center">
         <router-link to="infrastructures">
           <h2
-            class="text-2xl font-semibold flex justify-center text-purple-700 hover:text-purple-500 capitalize"
+            class="text-2xl font-semibold flex justify-center text-purple-700 hover:text-purple-500 dark:text-purple-400 dark:hover:text-purple-300 capitalize"
           >
             {{ infrastructures.length }} infrastructure
             <span v-if="infrastructures.length > 1" class="lowercase">s</span>
@@ -92,7 +92,7 @@ onMounted(() => {
             :to="{ name: 'infrastructuredetails', params: { name: infrastructure.name } }"
           >
             <span
-              class="text-base font-normal leading-tight dark:text-gray-400 capitalize text-purple-700 hover:font-medium"
+              class="text-base font-normal leading-tight capitalize text-purple-700 dark:text-purple-400 hover:font-medium"
               >{{ infrastructure.name }}</span
             >
           </router-link>

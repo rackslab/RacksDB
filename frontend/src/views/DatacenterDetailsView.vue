@@ -69,7 +69,7 @@ const props = defineProps({
     <input
       type="text"
       v-model="input"
-      class="w-96 rounded-md focus:border-purple-700 focus:outline-none border-2 border-solid bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 sm:text-sm sm:leading-6"
+      class="w-96 rounded-md focus:border-purple-700 focus:outline-none border-2 border-solid bg-white py-1.5 pl-3 pr-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:ring-gray-600 sm:text-sm sm:leading-6"
       :placeholder="`Filter room by name`"
       required
     />
@@ -107,7 +107,7 @@ const props = defineProps({
               v-for="room in filteredRooms"
               :key="room.name"
               @click="goToRoom(room.name)"
-              class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-black hover:bg-purple-50"
+              class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 text-black hover:bg-purple-50 dark:text-gray-200 dark:hover:bg-purple-900/40"
             >
               <th
                 scope="row"
@@ -116,7 +116,7 @@ const props = defineProps({
                 <span>{{ room.name }} </span>
               </th>
               <td class="px-6 py-4">
-                <span class="text-black"
+                <span class="text-black dark:text-gray-200"
                   >{{ (room.dimensions.width * room.dimensions.depth) / 10 ** 6 }}m²</span
                 ><br />
                 <div class="italic text-gray-500 text-xs">
@@ -134,7 +134,7 @@ const props = defineProps({
           </tbody>
         </template>
         <template v-else>
-          <tbody class="h-24 border-gray-200 border-b-2">
+          <tbody class="h-24 border-gray-200 border-b-2 dark:border-gray-700">
             <tr>
               <td colspan="3" class="px-6 py-4">No data available</td>
               <td class="h-7 w-7"></td>

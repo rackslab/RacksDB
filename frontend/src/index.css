@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Page colors in dark mode, which follows the OS theme. */
+@layer base {
+  body {
+    @apply dark:bg-gray-900 dark:text-gray-200;
+  }
+}
